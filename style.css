@@ -269,3 +269,189 @@ body {
 #closeDiagnosticButton:hover {
     color: #ff1493;
 }
+
+#progressPanel {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 50;
+    padding: 10px 14px;
+    background: rgba(17,17,17,.92);
+    border: 1px solid #ff1493;
+    border-radius: 6px;
+    color: white;
+    font-family: monospace;
+}
+
+#diagnoseButton {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 50;
+    width: 160px;
+    height: 48px;
+    border: 2px solid #ff1493;
+    border-radius: 6px;
+    background: #111111;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#diagnoseButton:hover {
+    background: #ff1493;
+}
+
+#diagnosisPanel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(720px, calc(100% - 40px));
+    max-height: 75vh;
+    z-index: 110;
+    padding: 24px;
+    background: #111111;
+    border: 2px solid #ff1493;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #ff1493, 0 0 36px rgba(255,20,147,.35);
+    flex-direction: column;
+    gap: 16px;
+}
+
+#diagnosisTitle {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+#diagnosisOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.diagnosisOption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 10px;
+    background: #222222;
+    border-left: 3px solid #555555;
+    cursor: pointer;
+}
+
+.diagnosisOption:has(input:checked) {
+    border-left-color: #ff1493;
+    background: #331329;
+}
+
+.diagnosisOption input {
+    accent-color: #ff1493;
+}
+
+#submitDiagnosisButton,
+#playAgainButton {
+    align-self: center;
+    min-width: 180px;
+    height: 48px;
+    border: none;
+    border-radius: 6px;
+    background: #00a000;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#submitDiagnosisButton:hover,
+#playAgainButton:hover {
+    background: #00c000;
+}
+
+#diagnosisMessage {
+    min-height: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.diagnosisError {
+    color: #ff5b5b;
+}
+
+.diagnosticStat {
+    cursor: pointer;
+    transition: background .15s, border-left-color .15s;
+}
+
+.diagnosticStat:hover,
+.inspectedStat {
+    background: #303030;
+}
+
+.abnormalStat {
+    border-left: 5px solid #ff1493;
+    color: #ffc1e3;
+    font-weight: bold;
+}
+
+#successScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(0,0,0,.96);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+}
+
+#successTitle {
+    color: #ff1493;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+#successTime {
+    font-family: monospace;
+    font-size: 30px;
+}
+
+#successRootCauses {
+    max-width: 700px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+    #diagnosticWindow {
+        width: calc(100% - 40px);
+    }
+
+    #diagnosisOptions {
+        grid-template-columns: 1fr;
+    }
+
+    #title {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    #progressPanel {
+        left: 10px;
+        bottom: 10px;
+    }
+
+    #diagnoseButton {
+        right: 10px;
+        bottom: 10px;
+    }
+}
