@@ -5,6 +5,27 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.menuCloseButton {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    color: #ffffff;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 32px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.menuCloseButton:hover {
+    color: #ff1493;
+}
+
 #title {
     position: absolute;
     top: 15px;
@@ -82,7 +103,7 @@ body {
     align-items: center;
     justify-content: center;
 
-    z-index: 15;
+    z-index: 60;
     flex-direction: column;
     gap: 25px;
 }

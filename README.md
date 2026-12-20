@@ -2,6 +2,10 @@
 
 Botopsy is a Three.js robot troubleshooting simulator for FRC Team 5719, the Pink Titans. Players investigate a 2026 KitBot, read component diagnostics, and identify the root cause or causes behind a randomized fault scenario.
 
+## Play online
+
+Play the hosted game on [GitHub Pages](https://aamirkpathan.github.io/5719Botopsy/).
+
 ## Run locally
 
 The app uses JavaScript modules, so serve the project over HTTP rather than opening `index.html` directly.

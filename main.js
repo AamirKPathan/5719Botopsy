@@ -54,6 +54,12 @@ const quitDialog = document.createElement("div");
 quitDialog.id = "quitDialog";
 quitDialog.style.display = "none";
 
+const closeQuitButton = document.createElement("button");
+closeQuitButton.id = "closeQuitButton";
+closeQuitButton.className = "menuCloseButton";
+closeQuitButton.textContent = "X";
+closeQuitButton.setAttribute("aria-label", "Close quit confirmation");
+
 const quitMessage = document.createElement("div");
 quitMessage.id = "quitMessage";
 quitMessage.textContent = "End this case and reveal the root fault(s)?";
@@ -71,6 +77,7 @@ cancelQuitButton.textContent = "NO";
 
 quitActions.appendChild(confirmQuitButton);
 quitActions.appendChild(cancelQuitButton);
+quitDialog.appendChild(closeQuitButton);
 quitDialog.appendChild(quitMessage);
 quitDialog.appendChild(quitActions);
 document.body.appendChild(quitDialog);
@@ -80,6 +87,12 @@ const issueScreen = document.createElement("div");
 issueScreen.id = "issueScreen";
 
 document.body.appendChild(issueScreen);
+
+const closeIssueButton = document.createElement("button");
+closeIssueButton.id = "closeIssueButton";
+closeIssueButton.className = "menuCloseButton";
+closeIssueButton.textContent = "X";
+closeIssueButton.setAttribute("aria-label", "Close diagnostic case");
 
 const issueTitle = document.createElement("div");
 issueTitle.id = "issueTitle";
@@ -96,6 +109,7 @@ beginButton.textContent = "BEGIN";
 issueScreen.appendChild(issueTitle);
 issueScreen.appendChild(issueText);
 issueScreen.appendChild(beginButton);
+issueScreen.appendChild(closeIssueButton);
 
 const investigatedComponents = new Set();
 const investigatedStats = new Set();
@@ -104,6 +118,12 @@ startButton.addEventListener("click", () => {
     generateRandomCase();
     startButton.style.display = "none";
     issueScreen.style.display = "flex";
+});
+
+closeIssueButton.addEventListener("click", () => {
+    issueScreen.style.display = "none";
+    resetMatch();
+    startButton.style.display = "block";
 });
 
 let gameStartTime = 0;
@@ -123,6 +143,10 @@ stopButton.addEventListener("click", () => {
 });
 
 cancelQuitButton.addEventListener("click", () => {
+    quitDialog.style.display = "none";
+});
+
+closeQuitButton.addEventListener("click", () => {
     quitDialog.style.display = "none";
 });
 
@@ -793,6 +817,12 @@ const diagnosisPanel = document.createElement("div");
 diagnosisPanel.id = "diagnosisPanel";
 diagnosisPanel.style.display = "none";
 
+const closeDiagnosisButton = document.createElement("button");
+closeDiagnosisButton.id = "closeDiagnosisButton";
+closeDiagnosisButton.className = "menuCloseButton";
+closeDiagnosisButton.textContent = "X";
+closeDiagnosisButton.setAttribute("aria-label", "Close diagnosis menu");
+
 const diagnosisTitle = document.createElement("div");
 diagnosisTitle.id = "diagnosisTitle";
 diagnosisTitle.textContent = "SELECT ACTUAL ROOT FAULTS";
@@ -808,6 +838,7 @@ submitDiagnosisButton.id = "submitDiagnosisButton";
 submitDiagnosisButton.textContent = "SUBMIT DIAGNOSIS";
 
 diagnosisPanel.appendChild(diagnosisTitle);
+diagnosisPanel.appendChild(closeDiagnosisButton);
 diagnosisPanel.appendChild(diagnosisOptions);
 diagnosisPanel.appendChild(diagnosisMessage);
 diagnosisPanel.appendChild(submitDiagnosisButton);
@@ -1101,6 +1132,10 @@ function updateProgress() {
 diagnoseButton.addEventListener("click", () => {
     diagnosisPanel.style.display =
         diagnosisPanel.style.display === "none" ? "flex" : "none";
+});
+
+closeDiagnosisButton.addEventListener("click", () => {
+    diagnosisPanel.style.display = "none";
 });
 
 submitDiagnosisButton.addEventListener("click", () => {
